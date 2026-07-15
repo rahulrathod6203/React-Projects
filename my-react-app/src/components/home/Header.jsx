@@ -3,7 +3,7 @@ import React from "react";
 const Header = () => {
   return (
     <div>
-      <nav className="navbar navbar-expand-sm navbar-dark bg-dark">
+      <nav className="navbar navbar-expand-sm navbar-dark bg-dark fixed-top">
         <div className="container-fluid">
           <a className="navbar-brand" href="javascript:void(0)">
             Logo
@@ -14,8 +14,8 @@ const Header = () => {
           <div className="collapse navbar-collapse" id="mynavbar">
             <ul className="navbar-nav me-auto">
               <li className="nav-item">
-                <a className="nav-link" href="javascript:void(0)">
-                  Link
+                <a className="nav-link" href="/">
+                  Home
                 </a>
               </li>
               <li className="nav-item">
@@ -23,6 +23,7 @@ const Header = () => {
                   Link
                 </a>
               </li>
+
               <li className="nav-item">
                 <a className="nav-link" href="javascript:void(0)">
                   Link
@@ -36,12 +37,12 @@ const Header = () => {
               </button>
             </form>
             <form className="d-flex">
-              <button className="btn btn-primary mx-2" type="button">
+              <a href="/login" className="btn btn-primary mx-2" type="button">
                 Login
-              </button>
-              <button className="btn btn-primary" type="button">
+              </a>
+              <a href="/register" className="btn btn-primary" type="button">
                 Register
-              </button>
+              </a>
             </form>
           </div>
         </div>

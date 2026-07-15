@@ -1,26 +1,20 @@
 import "./App.css";
-import Homepage from "./components/Homepage";
-import Header from "./components/Header";
-import LoginPage from "./components/LoginPage";
+import Homepage from "./components/home/Homepage";
+import Header from "./components/home/Header";
+import Login from "./components/auth/Login";
+import { Route, Routes } from "react-router-dom";
+import Register from "./components/auth/Register";
 
 function App() {
   const name = "Rahul";
   return (
     <>
       <Header />
-      <section id="center">
-        <Homepage></Homepage>
-      </section>
-
-      <div className="container">
-        <div className="row">
-          <div className="col-4"></div>
-          <div className="col-4 mt-5">
-            <LoginPage />
-          </div>
-          <div className="col-4"></div>
-        </div>
-      </div>
+      <Routes>
+        <Route path="/" element={<Homepage />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+      </Routes>
     </>
   );
 }

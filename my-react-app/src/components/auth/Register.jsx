@@ -27,14 +27,14 @@ const Register = () => {
 
   return (
     <div className="d-flex justify-content-center align-items-center vh-100">
-      <div className="border rounded-4 p-5 shadow-lg" style={{ width: "500px" }}>
+      <div className=" border rounded-4 p-5 shadow-lg" style={{ width: "500px" }}>
         <h2 className="text-center">Register Page</h2>
         <hr />
-        <p className="  text-danger">{errorMessage}</p>
+        <p className="text-danger">{errorMessage}</p>
         <form onSubmit={handelSubmit}>
           <div className="mb-3">
             <label className="form-label" htmlFor="username">
-              Enter Username
+              Username
             </label>
             <input
               required
@@ -42,7 +42,7 @@ const Register = () => {
               type="email"
               name="email"
               id="email"
-              placeholder="Enter your username or email..."
+              placeholder="Enter your email..."
               value={username}
               onChange={(e) => setUsername(e.target.value)}
             />
@@ -50,7 +50,7 @@ const Register = () => {
 
           <div className="mb-3">
             <label className="form-label" htmlFor="password">
-              Enter Password
+              Password
             </label>
 
             <input

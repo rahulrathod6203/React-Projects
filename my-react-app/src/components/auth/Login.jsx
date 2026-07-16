@@ -1,10 +1,13 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
+import { storeToken } from "../service/AuthService";
 
 const Login = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
+  const navigate = useNavigate();
   const [errorMessage, setErrorMessage] = useState("");
 
   const handelSubmit = async (e) => {
@@ -14,8 +17,9 @@ const Login = () => {
     try {
       const response = await axios.post("http://localhost:9090/api/v1/auth/login", credentials);
       console.log(response.data);
-      setErrorMessage("");
-      alert("Login successfull!");
+      // setErrorMessage("");
+      storeToken(response.data.token);
+      navigate("/dashboard");
     } catch (error) {
       setErrorMessage(error.response.data.message);
     }
@@ -32,7 +36,7 @@ const Login = () => {
         <form onSubmit={handelSubmit}>
           <div className="mb-3">
             <label className="form-label" htmlFor="username">
-              Enter Username
+              Username
             </label>
             <input
               required
@@ -40,7 +44,7 @@ const Login = () => {
               type="email"
               name="email"
               id="email"
-              placeholder="Enter your username or email..."
+              placeholder="Enter your email..."
               value={username}
               onChange={(e) => setUsername(e.target.value)}
             />
@@ -48,7 +52,7 @@ const Login = () => {
 
           <div className="mb-3">
             <label className="form-label" htmlFor="password">
-              Enter Password
+              Password
             </label>
 
             <input

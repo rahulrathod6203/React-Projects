@@ -5,10 +5,10 @@ import Register from "../auth/Register";
 import { Button } from "bootstrap";
 
 function HomePage() {
-  const [loginPage, setLoginPage] = useState(false);
+  const [loginPage, setLoginPage] = useState(true);
   return (
     <div className="row">
-      <div className="col-8">
+      <div className="col-7">
         <div className="container">
           <div className="d-flex flex-column justify-content-center align-items-center text-center" style={{ minHeight: "100vh" }}>
             <h1 className="display-4 fw-bold">Welcome to Health Tracker</h1>
@@ -58,7 +58,7 @@ function HomePage() {
           </div>
         </div>
       </div>
-      <div className="col-3">{loginPage ? <Login /> : <Register />}</div>
+      <div className="col-4">{loginPage ? <Login /> : <Register />}</div>
     </div>
   );
 }

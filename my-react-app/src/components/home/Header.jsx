@@ -1,18 +1,19 @@
 import React from "react";
 
 const Header = () => {
+  const isLoggedIn = false;
   return (
     <div>
       <nav className="navbar navbar-expand-sm navbar-dark bg-dark fixed-top">
         <div className="container-fluid">
-          <a className="navbar-brand" href="javascript:void(0)">
-            Logo
+          <a className="navbar-brand mx-2" href="javascript:void(0)">
+            AuraFlow
           </a>
           <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar">
             <span className="navbar-toggler-icon"></span>
           </button>
           <div className="collapse navbar-collapse" id="mynavbar">
-            <ul className="navbar-nav me-auto">
+            <ul className="navbar-nav me-auto mx-2">
               <li className="nav-item">
                 <a className="nav-link" href="/">
                   Home
@@ -20,30 +21,32 @@ const Header = () => {
               </li>
               <li className="nav-item">
                 <a className="nav-link" href="javascript:void(0)">
-                  Link
+                  Help
                 </a>
               </li>
 
               <li className="nav-item">
                 <a className="nav-link" href="javascript:void(0)">
-                  Link
+                  Contact
                 </a>
               </li>
             </ul>
-            <form className="d-flex me-5">
-              <input className="form-control me-2" type="text" placeholder="Search" />
-              <button className="btn btn-primary" type="button">
-                Search
-              </button>
-            </form>
-            <form className="d-flex">
-              <a href="/login" className="btn btn-primary mx-2" type="button">
-                Login
-              </a>
-              <a href="/register" className="btn btn-primary" type="button">
-                Register
-              </a>
-            </form>
+
+            {isLoggedIn ? (
+              <div className="d-flex me-2">
+                <a href="/logout" className="btn btn-danger" type="button">
+                  <i className="bi bi-power me-2"></i>
+                  Logout
+                </a>
+              </div>
+            ) : (
+              <form className="d-flex me-3">
+                <input className="form-control me-2" type="text" placeholder="Search" />
+                <button className="btn btn-primary" type="button">
+                  Search
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </nav>

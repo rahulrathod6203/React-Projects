@@ -1,19 +1,19 @@
 import React from "react";
 
 const Header = () => {
-  const isLoggedIn = true;
+  const isLoggedIn = false;
   return (
     <div>
       <nav className="navbar navbar-expand-sm navbar-dark bg-dark fixed-top">
         <div className="container-fluid">
-          <a className="navbar-brand" href="javascript:void(0)">
-            Aura
+          <a className="navbar-brand mx-2" href="javascript:void(0)">
+            AuraFlow
           </a>
           <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar">
             <span className="navbar-toggler-icon"></span>
           </button>
           <div className="collapse navbar-collapse" id="mynavbar">
-            <ul className="navbar-nav me-auto">
+            <ul className="navbar-nav me-auto mx-2">
               <li className="nav-item">
                 <a className="nav-link" href="/">
                   Home
@@ -35,6 +35,7 @@ const Header = () => {
             {isLoggedIn ? (
               <div className="d-flex me-2">
                 <a href="/logout" className="btn btn-danger" type="button">
+                  <i className="bi bi-power me-2"></i>
                   Logout
                 </a>
               </div>

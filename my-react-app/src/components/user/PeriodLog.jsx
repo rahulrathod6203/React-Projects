@@ -2,13 +2,15 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 
 const PeriodLog = ({ periodLogs }) => {
+  console.log(periodLogs);
+
   return (
     <div>
-      <h3>Period Logs</h3>
       <hr />
-      <div className="container">
-        <table className="table">
-          <thead>
+      <div className="container-fluid" style={{ maxHeight: "500px", overflowY: "auto" }}>
+        <h4 className="text-center mb-3">Period Logs</h4>
+        <table className="table table-striped table-hover table-sm">
+          <thead className="table-dark sticky-top">
             <tr>
               <th>#</th>
               <th>Start Date</th>
@@ -16,9 +18,11 @@ const PeriodLog = ({ periodLogs }) => {
               <th>Flow Intensity</th>
               <th>Created At</th>
               <th>Updated At</th>
-              <th>Notes</th>
+              <th>Note</th>
+              <th>Action</th>
             </tr>
           </thead>
+
           <tbody>
             {periodLogs?.map((logs) => (
               <tr key={logs.id}>
@@ -29,6 +33,9 @@ const PeriodLog = ({ periodLogs }) => {
                 <td>{logs.createdAt}</td>
                 <td>{logs.updatedAt}</td>
                 <td>{logs.notes}</td>
+                <td>
+                  <button className="btn btn-danger btn-sm">Delete</button>
+                </td>
               </tr>
             ))}
           </tbody>

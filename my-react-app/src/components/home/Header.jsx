@@ -1,7 +1,14 @@
 import React from "react";
+import { isLoggedIn, logout } from "../../utils/authUtils";
+import { useNavigate } from "react-router-dom";
 
 const Header = () => {
-  const isLoggedIn = false;
+  const navigate = useNavigate();
+  const logoutUser = () => {
+    alert("You are being logged out");
+    logout();
+    navigate("/");
+  };
   return (
     <div>
       <nav className="navbar navbar-expand-sm navbar-dark bg-dark fixed-top">
@@ -14,11 +21,19 @@ const Header = () => {
           </button>
           <div className="collapse navbar-collapse" id="mynavbar">
             <ul className="navbar-nav me-auto mx-2">
-              <li className="nav-item">
-                <a className="nav-link" href="/">
-                  Home
-                </a>
-              </li>
+              {isLoggedIn ? (
+                <li className="nav-item">
+                  <a className="nav-link" href="/dashboard">
+                    Dashboard
+                  </a>
+                </li>
+              ) : (
+                <li className="nav-item">
+                  <a className="nav-link" href="/">
+                    Home
+                  </a>
+                </li>
+              )}
               <li className="nav-item">
                 <a className="nav-link" href="javascript:void(0)">
                   Help
@@ -32,9 +47,9 @@ const Header = () => {
               </li>
             </ul>
 
-            {isLoggedIn ? (
+            {isLoggedIn() ? (
               <div className="d-flex me-2">
-                <a href="/logout" className="btn btn-danger" type="button">
+                <a onClick={logoutUser} className="btn btn-danger" type="button">
                   <i className="bi bi-power me-2"></i>
                   Logout
                 </a>

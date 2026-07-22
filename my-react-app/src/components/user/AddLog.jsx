@@ -70,7 +70,7 @@ const AddLog = () => {
               />
             </div>
 
-            <button className="btn btn-primary w-100" type="submit">
+            <button className="btn btn-dark w-100" type="submit">
               Save Period Log
             </button>
           </form>

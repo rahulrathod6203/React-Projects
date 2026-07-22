@@ -1,11 +1,22 @@
 import { Link } from "react-router-dom";
+import { getEmail } from "../../utils/authUtils";
+import { useEffect, useState } from "react";
+import userService from "../../services/UserService";
 
 function Dashboard() {
+  const [userProfile, setUserprofile] = useState();
+
+  const loadProfile = async () => {
+    const profile = await userService.getProfile();
+    setUserprofile(profile.data);
+  };
+
+  useEffect(() => loadProfile, []);
   return (
     <div className="container" style={{ paddingTop: "70px" }}>
       {/* Welcome Banner */}
       <div className="text-white rounded-3 p-5 shadow-sm" style={{ backgroundColor: "#212529" }}>
-        <h2 className="fw-bold">Good Afternoon, Rahul 👋</h2>
+        <h2 className="fw-bold">Hello, {userProfile?.name} 👋</h2>
         <p className="text-white-50 mb-0">Welcome back! Here's a quick overview of your health records.</p>
       </div>
 
@@ -25,7 +36,11 @@ function Dashboard() {
           <div className="card shadow-sm h-100 p-3">
             <div className="d-flex justify-content-between mb-2">
               <small className="text-secondary text-uppercase">Profile Status</small>
-              <span className="badge bg-success">Active</span>
+              {userProfile?.active === true ? (
+                <span className="badge bg-success">Active</span>
+              ) : (
+                <span className="badge bg-danger">In-active</span>
+              )}
             </div>
 
             <h4 className="fw-bold mb-1">Verified</h4>
@@ -56,7 +71,7 @@ function Dashboard() {
               <small className="fw-bold">02 / Diagnostic</small>
             </div>
 
-            <h4 className="fw-bold mb-1">0 Active</h4>
+            <h4 className="fw-bold mb-1">To be loaded</h4>
 
             <small className="text-muted">No anomalies flagged</small>
           </div>
@@ -70,7 +85,7 @@ function Dashboard() {
               <small className="fw-bold">03 / Ledger</small>
             </div>
 
-            <h4 className="fw-bold mb-1">Active</h4>
+            <h4 className="fw-bold mb-1">{userProfile?.createdAt}</h4>
 
             <small className="text-muted">Premium Tier Account</small>
           </div>

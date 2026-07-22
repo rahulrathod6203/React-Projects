@@ -7,6 +7,7 @@ import Register from "./components/auth/Register";
 import Dashboard from "./components/user/Dashboard";
 import PeriodLog from "./components/user/PeriodLog";
 import QuickActions from "./components/user/QuickActions";
+import ProtectedRoute from "./components/routes/ProtectedRoute";
 
 function App() {
   const name = "Rahul";
@@ -15,10 +16,24 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Homepage />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/quick-actions" element={<QuickActions />} />
+        {/* <Route path="/" element={<Login />} />
+        <Route path="/" element={<Register />} /> */}
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/quick-actions"
+          element={
+            <ProtectedRoute>
+              <QuickActions />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </>
   );

@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { storeToken } from "../service/AuthService";
 
 const Login = () => {
   const [username, setUsername] = useState("");
@@ -16,9 +15,11 @@ const Login = () => {
 
     try {
       const response = await axios.post("http://localhost:9090/api/v1/auth/login", credentials);
-      console.log(response.data);
-      // setErrorMessage("");
-      storeToken(response.data.token);
+
+      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("role", response.data.user.role);
+      localStorage.setItem("email", response.data.user.email);
+
       navigate("/dashboard");
     } catch (error) {
       setErrorMessage(error.response.data.message);

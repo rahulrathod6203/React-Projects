@@ -1,12 +1,12 @@
-import authApi from "../api/authApi";
+import { apiGateway } from "../api/apiGateway";
 
 const authService = {
   login(credentials) {
-    return authApi.post("/auth/login", credentials);
+    return apiGateway.post("/auth/login", credentials);
   },
 
   register(user) {
-    return authApi.post("/auth/register", user);
+    return apiGateway.post("/auth/register", user);
   },
 };
 

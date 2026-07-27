@@ -1,24 +1,24 @@
-import { periodLogApi } from "../api/periodLogApi";
+import { apiGateway } from "../api/apiGateway";
 
 const periodLogService = {
   getAllLogs() {
-    return periodLogApi.get("/period-logs");
+    return apiGateway.get("/period-logs");
   },
 
   getLogById(id) {
-    return periodLogApi.get(`/period-logs/${id}`);
+    return apiGateway.get(`/period-logs/${id}`);
   },
 
   saveLog(log) {
-    return periodLogApi.post("/period-logs", log);
+    return apiGateway.post("/period-logs", log);
   },
 
   updateLog(id, log) {
-    return periodLogApi.put(`/period-logs/${id}`, log);
+    return apiGateway.put(`/period-logs/${id}`, log);
   },
 
   deleteLog(id) {
-    return periodLogApi.delete(`/period-logs/${id}`);
+    return apiGateway.delete(`/period-logs/${id}`);
   },
 };
 

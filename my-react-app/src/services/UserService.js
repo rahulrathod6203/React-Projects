@@ -1,16 +1,16 @@
-import { userApi } from "../api/userApi";
+import { apiGateway } from "../api/apiGateway";
 
 const userService = {
   getProfile() {
-    return userApi.get("/user-profile/me");
+    return apiGateway.get("/profiles/me");
   },
 
   updateProfile(user) {
-    return userApi.put("/user-profile/me", user);
+    return apiGateway.put("/profiles/me", user);
   },
 
   deleteProfile(user) {
-    return userApi.put("/user-profile/me");
+    return apiGateway.put("/profiles/me");
   },
 };
 
